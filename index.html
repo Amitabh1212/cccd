@@ -1,0 +1,1845 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>CCCKolkata — Creators & Community Connect Kolkata (The $50K Frontend)</title>
+    <meta name="description" content="CCCKolkata is a premium marketing & production agency connecting creators with local brands. Experience flawless design and performance." />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%237c3aed'/%3E%3Ctext x='50' y='57' font-size='36' font-family='monospace' fill='white' text-anchor='middle' font-weight='700'%3ECC%3C/text%3E%3C/svg%3E" />
+
+    <!-- GSAP & LOTTIE FOR ADVANCED ANIMATION EXCELLENCE -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/lottie.min.js"></script>
+
+    <style>
+        /* ========== THEME & BASE ========== */
+        :root {
+            --bg: #07050a;
+            --panel: #0f0b13;
+            --glass: rgba(255, 255, 255, 0.04);
+            --glass-strong: rgba(255, 255, 255, 0.06);
+            --violet-1: #7c3aed;
+            --violet-2: #9b59ff;
+            --accent: linear-gradient(135deg, var(--violet-1), var(--violet-2));
+            --muted: rgba(255, 255, 255, 0.72);
+            --muted-2: rgba(255, 255, 255, 0.46);
+            --radius: 18px;
+            --shadow: 0 18px 60px rgba(6, 3, 12, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.02);
+            --glow: 0 12px 60px rgba(155, 89, 255, 0.09);
+            --max-width: 1180px;
+            --ease: cubic-bezier(.16, .84, .24, 1);
+            --glass-blur: 10px;
+            /* Mobile Optimization: Define responsive font scale */
+            font-size: 16px; 
+        }
+        @media (max-width: 768px) {
+            :root {
+                font-size: 14px; 
+            }
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background:
+                radial-gradient(900px 400px at 10% 10%, rgba(124, 58, 237, 0.08), transparent 6%),
+                radial-gradient(700px 300px at 95% 80%, rgba(155, 89, 255, 0.06), transparent 6%),
+                linear-gradient(180deg, #050409, #07050a 40%);
+            color: #f6f6fb;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Scroll Progress Bar */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: var(--accent);
+            z-index: 100;
+            width: 0;
+        }
+
+        /* Message Modal Styles (Replaces alert()) */
+        .message-modal {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--violet-1);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(124, 58, 237, 0.4);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(100%);
+        }
+        .message-modal.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* ---------- Utility ---------- */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px
+        }
+
+        .section {
+            padding: 72px 0
+        }
+
+        .small {
+            font-size: 13px;
+            color: var(--muted-2)
+        }
+
+        .hint {
+            color: var(--muted-2);
+            font-size: 14px
+        }
+
+        /* ========== NAVBAR (sticky glassmorphic) ========== */
+        .header-wrap {
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 18px;
+            z-index: 80;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .navbar {
+            pointer-events: auto;
+            width: calc(100% - 40px);
+            max-width: 1200px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 10px 14px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(var(--glass-blur));
+            box-shadow: var(--shadow);
+            transition: all .3s var(--ease);
+        }
+
+        .logo {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+            font-size: 16px;
+        }
+
+        .logo-mark {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--accent);
+            display: grid;
+            place-items: center;
+            color: white;
+            font-weight: 900;
+            font-family: monospace;
+            font-size: 18px;
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.12)
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 8px;
+            margin-left: 18px;
+            align-items: center;
+            flex: 1
+        }
+        /* Mobile menu styling for drawer appearance */
+        @media (max-width: 1100px) {
+            .nav-links {
+                position: absolute;
+                top: 66px;
+                right: 22px;
+                flex-direction: column;
+                background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.05));
+                padding: 12px;
+                border-radius: 12px;
+                box-shadow: var(--shadow);
+                min-width: 180px;
+                backdrop-filter: blur(var(--glass-blur));
+            }
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: all .22s var(--ease);
+        }
+
+        .nav-links a:hover {
+            color: white;
+            transform: translateY(-2px);
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0.08), rgba(155, 89, 255, 0.05));
+            box-shadow: var(--glow)
+        }
+        .nav-links a.active {
+            color: white;
+            font-weight: 900;
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0.14), rgba(155, 89, 255, 0.08));
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .btn {
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: linear-gradient(180deg, rgba(124, 58, 237, 0.14), rgba(124, 58, 237, 0.06));
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all .22s var(--ease);
+            /* Touch target optimization */
+            min-height: 44px; 
+        }
+
+        .btn.alt {
+            background: transparent;
+            color: var(--muted);
+            border: 1px solid rgba(255, 255, 255, 0.04)
+        }
+        /* New WhatsApp CTA button style */
+        .btn.whatsapp-cta {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border: none;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:active {
+            transform: translateY(1px)
+        }
+
+        .mobile-toggle {
+            display: none;
+            /* Touch target optimization */
+            min-width: 44px;
+            min-height: 44px;
+        }
+        
+        /* Floating CTA Button (Social Proof/Direct Contact) */
+        .floating-cta {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 90;
+            opacity: 0;
+        }
+        .floating-cta .btn {
+            padding: 14px 24px;
+            font-size: 16px;
+            min-height: 50px;
+            background: var(--accent);
+            box-shadow: 0 10px 30px rgba(155, 89, 255, 0.4);
+        }
+
+        /* ========== HERO ========== */
+        .hero {
+            position: relative;
+            height: 92vh;
+            min-height: 640px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02)
+        }
+
+        .hero .bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1920&auto=format&fit=crop&ixlib=rb-4.0.3&s=737c9f8b2f0f4b6ab0d4af42f1a4d3f1');
+            background-size: cover;
+            background-position: center center;
+            transform: translateZ(0);
+            will-change: transform;
+            transition: transform .2s linear;
+            filter: contrast(1.03) saturate(1.02) brightness(0.7); /* Darkened slightly for text visibility */
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(7, 5, 12, 0.38) 10%, rgba(7, 5, 12, 0.8) 80%)
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 4;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 120px 20px 40px;
+            display: flex;
+            gap: 28px;
+            align-items: center
+        }
+
+        .hero-left {
+            flex: 1;
+            max-width: 720px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: 0 30px 80px rgba(6, 3, 12, 0.6);
+            backdrop-filter: blur(6px)
+        }
+
+        .headline {
+            font-size: 44px;
+            line-height: 1.1;
+            margin: 0 0 12px 0;
+            font-weight: 900;
+            background: linear-gradient(90deg,#fff,#e6d9ff 40%,#f7efff 70%);
+            -webkit-background-clip:text;
+            background-clip:text;
+            color:transparent;
+            min-height: 1.1em; /* Fix layout shift during typing animation */
+        }
+        .typed-cursor {
+            color: var(--violet-1);
+            font-weight: 100;
+            animation: blink 0.7s infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .lead {
+            color: var(--muted);
+            font-size: 1.125em; /* Responsive typography */
+            margin-bottom: 18px
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .btn-lg {
+            padding: 14px 20px; /* Increased touch target area */
+            border-radius: 12px;
+            font-weight: 900;
+            min-height: 50px;
+        }
+
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            color: var(--muted)
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 12px;
+            margin-top: 18px;
+            flex-wrap: wrap
+        }
+
+        .stat {
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            font-weight: 800
+        }
+
+        .hero-right {
+            width: 420px;
+            display: grid;
+            gap: 12px
+        }
+
+        .card-visual {
+            height: 320px;
+            border-radius: 14px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: linear-gradient(180deg, rgba(124, 58, 237, 0.06), rgba(155, 89, 255, 0.03));
+            box-shadow: var(--shadow)
+        }
+
+        .card-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .8s var(--ease)
+        }
+
+        .card-visual .caption {
+            position: absolute;
+            left: 16px;
+            bottom: 14px;
+            background: rgba(0, 0, 0, 0.28);
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-weight: 800;
+            color: white;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.04)
+        }
+
+        /* Particles (Lottie Placeholder) */
+        .particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+            overflow: hidden;
+            /* Placeholder Lottie Container Styling */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #lottie-background {
+            width: 100%;
+            height: 100%;
+            max-width: 1000px;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+
+
+        /* ========== ABOUT ========== */
+        .about-wrap {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent);
+            border-radius: 16px;
+            padding: 28px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 20px 60px rgba(5, 4, 12, 0.6)
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 24px;
+            align-items: start
+        }
+
+        .about-left h3 {
+            margin: 0 0 8px;
+            font-size: 24px
+        }
+
+        .about-left p {
+            color: var(--muted);
+            margin: 0 0 10px
+        }
+
+        .achievements {
+            display: flex;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap
+        }
+
+        .ach {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0.06), rgba(155, 89, 255, 0.03));
+            font-weight: 800;
+            border: 1px solid rgba(255, 255, 255, 0.03)
+        }
+
+        .ach svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .about-photos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        .about-photos img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px
+        }
+
+        /* ========== SERVICES (Hover Icon Animation) ========== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
+        }
+
+        .service {
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            transition: transform .28s var(--ease), box-shadow .28s var(--ease);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(124, 58, 237, 0.08);
+            cursor: pointer;
+        }
+
+        .service svg {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            padding: 6px;
+            background: linear-gradient(180deg, rgba(124, 58, 237, 0.14), rgba(155, 89, 255, 0.08));
+            transition: transform 0.2s ease;
+        }
+        .service:hover svg {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        /* ========== BRANDS ========== */
+        .brands {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .brand {
+            width: 120px;
+            height: 64px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            filter: grayscale(100%) opacity(0.7);
+            transition: all .28s var(--ease);
+            will-change: transform, filter, box-shadow;
+        }
+
+        .brand:hover {
+            filter: none;
+            transform: translateY(-4px);
+            box-shadow: 0 18px 60px rgba(124, 58, 237, 0.06);
+            opacity: 1;
+        }
+        
+        .brand svg {
+            width: 70px;
+            height: 30px;
+        }
+        .brand .logo-text {
+            font-weight: 800;
+            font-size: 1.2em;
+            color: white;
+            opacity: 0.9;
+            letter-spacing: 1px;
+        }
+
+        /* ========== STATS ========== */
+        .stats-grid {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .counter {
+            padding: 18px;
+            border-radius: 12px;
+            background: linear-gradient(90deg, rgba(124, 58, 237, 0.06), rgba(155, 89, 255, 0.03));
+            min-width: 140px;
+            text-align: center;
+            font-weight: 900;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            position: relative;
+            overflow: hidden;
+        }
+        .counter::after { /* Animated ring effect on hover */
+            content: '';
+            position: absolute;
+            inset: 0;
+            border: 3px solid transparent;
+            border-radius: 12px;
+            transition: border-color 0.4s ease-out;
+        }
+        .counter:hover::after {
+            border-color: var(--violet-1);
+        }
+
+        .counter small {
+            display: block;
+            color: var(--muted);
+            font-weight: 700
+        }
+
+        /* ========== PORTFOLIO (Cool look gradient, updated text, Hover lift) ========== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .port-item {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            min-height: 220px;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: linear-gradient(145deg, rgba(124, 58, 237, 0.12), rgba(15, 11, 19, 0.8));
+            transition: transform .3s var(--ease), box-shadow .3s var(--ease), background .3s var(--ease);
+            opacity: 0; /* Initial opacity for GSAP stagger */
+            transform: translateY(20px);
+        }
+
+        .port-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 72px rgba(124, 58, 237, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.08); 
+            background: linear-gradient(145deg, rgba(124, 58, 237, 0.22), rgba(15, 11, 19, 0.6)); 
+        }
+
+        .port-item img {
+            display: none; 
+        }
+
+        .port-overlay {
+            position: absolute;
+            inset: 0;
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end; 
+            padding: 16px;
+            opacity: 1;
+            transform: none;
+        }
+
+        .port-meta {
+            font-weight: 900;
+            color: white; 
+        }
+        .port-meta h5 {
+            margin: 0 0 6px;
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+        }
+        .port-meta p {
+            font-size: 0.9em;
+            color: rgba(255, 255, 255, 0.85); 
+            margin-top: 6px;
+            line-height: 1.4;
+        }
+
+        /* ========== WHY CHOOSE US ========== */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px
+        }
+
+        .feature {
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        .feature:hover {
+            transform: scale(1.03);
+        }
+
+        .feature h5 {
+            margin: 10px 0 6px 0
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials-wrap {
+            border-radius: 14px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: linear-gradient(180deg, rgba(11, 7, 16, 0.5), rgba(11, 7, 16, 0.28))
+        }
+
+        .slider {
+            display: flex;
+            gap: 16px;
+            transition: transform .6s cubic-bezier(.2, .9,.2,1);
+            will-change: transform
+        }
+
+        .test-card {
+            min-width: 320px;
+            max-width: 420px;
+            padding: 18px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 18px 60px rgba(7, 4, 18, 0.6)
+        }
+
+        .test-card .who {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .test-card img {
+            display: none; 
+        }
+        
+        /* Star Rating Placeholder */
+        .stars {
+            color: gold;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+            font-size: 1.1em;
+            opacity: 0.8;
+        }
+
+        /* ========== CONTACT (Fixed: WhatsApp CTA) ========== */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 18px;
+            align-items: start
+        }
+
+        .form {
+            padding: 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+        }
+
+        .input {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 12px
+        }
+
+        .input label {
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--muted)
+        }
+
+        .input input,
+        .input textarea {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            background: transparent;
+            color: white;
+            outline: none;
+            font-size: 1em; /* Responsive font sizing */
+            min-height: 44px; /* Touch target size */
+        }
+
+        .input textarea {
+            min-height: 140px;
+            resize: vertical
+        }
+        /* Hide traditional form submission button, prioritize WhatsApp CTA */
+        .btn-submit {
+             display: none; 
+        }
+        .whatsapp-contact-box {
+            padding: 18px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #128C7E, #25D366);
+            color: white;
+            text-align: center;
+            margin-top: 18px;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+        }
+        .whatsapp-contact-box a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: white;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 1.1em;
+            padding: 10px 15px;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.2);
+            transition: background 0.3s ease;
+        }
+        .whatsapp-contact-box a:hover {
+             background: rgba(0, 0, 0, 0.35);
+        }
+
+
+        /* ========== FOOTER ========== */
+        .footer {
+            margin-top: 60px;
+            padding: 36px 0;
+            background: linear-gradient(180deg, rgba(12, 8, 18, 0.6), rgba(11, 8, 16, 0.8));
+            border-top: 1px solid rgba(255, 255, 255, 0.02)
+        }
+
+        .footer .foot-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap
+        }
+
+        /* ========== BACK TO TOP ========== */
+        .back-top {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, var(--violet-1), var(--violet-2));
+            display: grid;
+            place-items: center;
+            color: white;
+            z-index: 90;
+            cursor: pointer;
+            box-shadow: 0 18px 60px rgba(124, 58, 237, 0.18);
+            transition: transform .18s ease;
+            min-width: 56px; /* Touch target size */
+            min-height: 56px;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-top:hover {
+            transform: translateY(-6px)
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width:1100px) {
+            .about-grid {
+                grid-template-columns: 1fr
+            }
+
+            .hero-inner {
+                padding: 80px 18px
+            }
+
+            .hero-right {
+                display: none
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .features {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .nav-links {
+                display: none; /* Controlled by JS toggleMobile */
+            }
+
+            .mobile-toggle {
+                display: block;
+                margin-left: auto
+            }
+
+            .navbar {
+                padding: 10px
+            }
+        }
+
+        @media (max-width:720px) {
+            .hero {
+                height: 84vh;
+                min-height: 520px
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr
+            }
+
+            .features {
+                grid-template-columns: 1fr
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr
+            }
+
+            .logo {
+                font-size: 15px
+            }
+
+            .headline {
+                font-size: 2em; /* Fluid scaling */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    <!-- Message Modal -->
+    <div class="message-modal" id="messageModal"></div>
+
+    <!-- HEADER -->
+    <div class="header-wrap">
+        <nav class="navbar container" aria-label="Main navigation">
+            <div class="logo" aria-hidden="true">
+                <div class="logo-mark">CC</div>
+                <div>
+                    <div style="font-size:14px;">CCCKolkata</div>
+                    <div class="small" style="margin-top:2px">Creators & Community Connect</div>
+                </div>
+            </div>
+            <div class="nav-links" role="navigation" aria-label="Primary" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#portfolio">Portfolio</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="nav-right">
+                <!-- Primary CTA: WhatsApp -->
+                <a class="btn whatsapp-cta btn-lg" href="https://wa.me/917667984730?text=Hello%20CCCKolkata%20I%20am%20interested%20in%20a%20collaboration" target="_blank">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2 2A19 19 0 0 1 2 4a2 2 0 0 1 2-2h3.18a3 3 0 0 1 3 3v4a2 2 0 0 1-1.15 1.7L6 13a14 14 0 0 0 7 7l1.37-1.37A2 2 0 0 1 18 16.92z"/></svg>
+                    WhatsApp Now
+                </a>
+                <button class="mobile-toggle btn alt" aria-label="Open menu" onclick="toggleMobile()">☰</button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- FLOATING CTA (Scroll Triggered) -->
+    <div class="floating-cta" id="floatingCTA">
+         <a class="btn whatsapp-cta" href="https://wa.me/917667984730?text=Hello%20CCCKolkata%20I%20am%20interested%20in%20a%20collaboration" target="_blank">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2 2A19 19 0 0 1 2 4a2 2 0 0 1 2-2h3.18a3 3 0 0 1 3 3v4a2 2 0 0 1-1.15 1.7L6 13a14 14 0 0 0 7 7l1.37-1.37A2 2 0 0 1 18 16.92z"/></svg>
+             Chat: 7667984730
+         </a>
+    </div>
+
+    <!-- HERO -->
+    <header id="home" class="hero" role="banner">
+        <!-- Parallax Background Element -->
+        <div class="bg" id="hero-bg"></div> 
+        
+        <!-- Lottie Animation Placeholder -->
+        <div class="particles" aria-hidden="true">
+            <div id="lottie-background"></div>
+        </div>
+
+        <div class="hero-inner container">
+            <div class="hero-left" data-animate="fadeUp">
+                <h1 class="headline" id="typed-text"></h1> 
+                <p class="lead">CCCKolkata is a premium marketing & production agency — we craft brand stories, produce commercial shoots & connect creators to local businesses for impactful campaigns.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-lg" onclick="document.getElementById('portfolio').scrollIntoView({behavior:'smooth'})">View Our Work</button>
+                    <a class="btn btn-lg btn-ghost" href="tel:+917667984730">Call Now</a>
+                </div>
+                <div class="hero-stats" aria-hidden="true">
+                    <div class="counter stat">
+                        <span data-count="520" class="count">0</span>+<small>Projects</small>
+                    </div>
+                    <div class="counter stat">
+                        <span data-count="120" class="count">0</span>+<small>Clients</small>
+                    </div>
+                    <div class="counter stat">
+                        <span data-count="58" class="count">0</span>+<small>Partners</small>
+                    </div>
+                </div>
+            </div>
+            <aside class="hero-right" aria-hidden="true">
+                <div class="card-visual">
+                    <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=07b2f1bc3b69a5e72c1d8ec9dd9011f3" alt="Creative production" />
+                    <div class="caption">Production Highlights — Commercial Shoot</div>
+                </div>
+                <div class="card-visual" style="height:140px;display:flex;align-items:center;justify-content:center;">
+                    <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=13a2be7f1b379a8e7d9d0d8b72c3a3b1" alt="Collaboration" style="height:100%;object-fit:cover" />
+                </div>
+            </aside>
+        </div>
+    </header>
+    <main>
+        <!-- ABOUT -->
+        <section id="about" class="section">
+            <div class="container about-wrap" data-animate="fadeIn">
+                <div class="about-grid">
+                    <div class="about-left">
+                        <h3>About CCCKolkata</h3>
+                        <p>CCCKolkata (Creators & Community Connect Kolkata) is a modern promotional & marketing agency connecting creators with local brands — we design integrated campaigns, produce high-impact video & deliver measurable results.</p>
+                        <p class="small">We’ve worked with local favorites and national brands: Nikjee Family Saloon, Mint Square Cafe, Antique Fashion & Footwear, Samsung and many more.</p>
+                        <div class="achievements" aria-hidden="true">
+                            <div class="ach">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                                    <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                                </svg> Production House
+                            </div>
+                            <div class="ach">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M15 7h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h4"></path>
+                                    <circle cx="12" cy="13" r="3"></circle>
+                                    <path d="M10 3h4v4h-4z"></path>
+                                </svg> Ad Shoots & Commercials
+                            </div>
+                            <div class="ach">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 11.5L20 14.5L17 17.5"></path>
+                                    <path d="M7 11.5L4 14.5L7 17.5"></path>
+                                    <path d="M14 4L10 20"></path>
+                                </svg> Influencer Marketing
+                            </div>
+                            <div class="ach">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="3" width="7" height="7"></rect>
+                                    <rect x="14" y="14" width="7" height="7"></rect>
+                                    <rect x="3" y="14" width="7" height="7"></rect>
+                                </svg> Brand Handling
+                            </div>
+                        </div>
+                        <div style="margin-top:18px;">
+                            <div class="small">Core strengths</div>
+                            <ul style="padding-left:18px;margin-top:8px;color:var(--muted-2)">
+                                <li>End-to-end campaign strategy & execution</li>
+                                <li>Creator partnerships & model coordination</li>
+                                <li>High-end video production & editing</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <aside class="about-right">
+                        <div class="about-photos">
+                            <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=5b0b7c6280f3b6d3f6f97ec1e2a9b3d2" alt="Creators brainstorming" />
+                            <img src="https://images.unsplash.com/photo-1525182008055-f88b95ff7980?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=53b8d6a9f0d0b1f5f3e205c7d1c2a834" alt="On set" />
+                        </div>
+                        <div style="margin-top:14px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)">
+                            <div style="display:flex;justify-content:space-between;align-items:center">
+                                <div>
+                                    <div style="font-weight:900;font-size:20px">Our Achievements</div>
+                                    <div class="small">A snapshot of our impact</div>
+                                </div>
+                            </div>
+                            <div class="stats-grid" style="margin-top:12px">
+                                <div class="counter"><span data-count="520" class="count">0</span>+<small>Projects</small></div>
+                                <div class="counter"><span data-count="120" class="count">0</span>+<small>Clients</small></div>
+                                <div class="counter"><span data-count="58" class="count">0</span>+<small>Partners</small></div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+        <!-- SERVICES -->
+        <section id="services" class="section">
+            <div class="container">
+                <div style="display:flex;justify-content:space-between;align-items:end;gap:12px">
+                    <div>
+                        <h3 style="margin:0 0 6px">Services</h3>
+                        <div class="small">Premium services tailored for creators & local brands</div>
+                    </div>
+                    <div class="small">Explore our specialties</div>
+                </div>
+                <div style="height:18px"></div>
+                <div class="services-grid" data-animate="staggerUp">
+                    <!-- Row 1 -->
+                    <div class="service">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="2" stroke="white" stroke-opacity="0.9" stroke-width="1.4" />
+                        </svg>
+                        <h4>Social Media Management</h4>
+                        <p>Full-service content planning, posting & analytics to grow your community and conversions.</p>
+                    </div>
+                    <div class="service">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M3 7h18" stroke="white" stroke-width="1.4" />
+                            <path d="M12 3v18" stroke="white" stroke-width="1.4" />
+                        </svg>
+                        <h4>Brand Handling</h4>
+                        <p>Brand identity, positioning & campaign strategy that resonates with local audiences.</p>
+                    </div>
+                    <div class="service">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="7" stroke="white" stroke-width="1.4" />
+                        </svg>
+                        <h4>Production House</h4>
+                        <p>High-end production for commercials, product shoots and cinematic storytelling.</p>
+                    </div>
+                    <!-- Row 2 -->
+                    <div class="service">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <rect x="2" y="4" width="20" height="14" rx="2" stroke="white" stroke-width="1.4" />
+                        </svg>
+                        <h4>Ad Shoots (Commercial)</h4>
+                        <p>Concept to final cut — TVC-ready and digital-first commercial production with creative direction.</p>
+                    </div>
+                    <div class="service">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M3 6h18M6 6v12" stroke="white" stroke-width="1.4" />
+                        </svg>
+                        <h4>Influencer Marketing</h4>
+                        <p>Creator matchmaking, campaign management & performance reporting for measurable impact.</p>
+                    </div>
+                    <div class="service">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M3 7h18v10H3z" stroke="white" stroke-width="1.4" />
+                        </svg>
+                        <h4>Music Video Production</h4>
+                        <p>Cinematic music videos with narrative direction, production & post-production services.</p>
+                    </div>
+                    <!-- Row 3 -->
+                    <div class="service">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M4 4h16v8H4z" stroke="white" stroke-width="1.4" />
+                        </svg>
+                        <h4>Video Editing</h4>
+                        <p>Polish, cuts, motion design & color grading for professional final outputs.</p>
+                    </div>
+                    <div class="service">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3" stroke="white" stroke-width="1.4" />
+                        </svg>
+                        <h4>Testimonial Videos</h4>
+                        <p>Authentic testimonial shoots and edits to boost credibility and conversions.</p>
+                    </div>
+                    <div class="service">
+                        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                            <path d="M5 12h14" stroke="white" stroke-width="1.4" />
+                        </svg>
+                        <h4>Model Coordination</h4>
+                        <p>Professional casting & on-set coordination to make production seamless.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- BRAND COLLABORATIONS (FIXED: Improved SVG placeholders and removed brand names) -->
+        <section id="brands" class="section">
+            <div class="container">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+                    <div>
+                        <h3 style="margin:0 0 6px">Brand Collaborations</h3>
+                        <div class="small">Trusted by local & national names</div>
+                    </div>
+                    <div class="small">Hover to colorize</div>
+                </div>
+                <div style="height:18px"></div>
+                <div class="brands">
+                    <!-- Placeholder 1: Beauty/Fashion Brand -->
+                    <div class="brand" title="Beauty/Fashion Brand">
+                        <svg width="88" height="28" viewBox="0 0 88 28">
+                            <rect width="88" height="28" rx="6" fill="transparent" />
+                            <g fill="white" opacity="0.9">
+                                <path d="M30 14l-5 5h10l-5-5z" />
+                                <path d="M44 10h12v8H44z" />
+                                <circle cx="68" cy="14" r="5" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Placeholder 2: Food/Beverage Brand -->
+                    <div class="brand" title="Food/Beverage Brand">
+                        <svg width="88" height="28" viewBox="0 0 88 28">
+                            <g fill="white" opacity="0.9">
+                                <rect x="18" y="10" width="10" height="10" rx="2" />
+                                <circle cx="44" cy="14" r="7" />
+                                <path d="M58 10h12v8H58z" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Placeholder 3: Lifestyle/Retail Brand -->
+                    <div class="brand" title="Lifestyle/Retail Brand">
+                        <svg width="88" height="28" viewBox="0 0 88 28">
+                            <g fill="white" opacity="0.9">
+                                <path d="M16 10l8 8-8 8z" />
+                                <path d="M40 8h10v12H40z" />
+                                <circle cx="68" cy="14" r="5" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Placeholder 4: Technology Brand (Replaced 'SAMS') -->
+                    <div class="brand" title="Technology/Electronics Brand">
+                        <div class="logo-text">TECH.CO</div>
+                    </div>
+
+                    <!-- Placeholder 5: Media/Entertainment Partner -->
+                    <div class="brand" title="Media/Entertainment Partner">
+                        <svg width="88" height="28" viewBox="0 0 88 28">
+                            <g fill="white" opacity="0.9">
+                                <path d="M12 10h16l-8 8-8-8z" />
+                                <path d="M40 10h16v8H40z" />
+                                <rect x="62" y="10" width="10" height="8" rx="2" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Placeholder 6: Local Service Partner -->
+                    <div class="brand" title="Local Service Partner">
+                        <svg width="88" height="28" viewBox="0 0 88 28">
+                            <g fill="white" opacity="0.9">
+                                <circle cx="20" cy="14" r="7" />
+                                <rect x="36" y="10" width="16" height="8" rx="4" />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- PORTFOLIO (Fixed: Cool look gradient, updated text) -->
+        <section id="portfolio" class="section">
+            <div class="container">
+                <div style="display:flex;justify-content:space-between;align-items:end">
+                    <div>
+                        <h3 style="margin:0 0 6px">Portfolio</h3>
+                        <div class="small">Selected collaborations and creative projects</div>
+                    </div>
+                    <div class="small">Detailed Case Studies</div>
+                </div>
+                <div style="height:18px"></div>
+                <div class="portfolio-grid" id="portfolioGrid">
+                    <div class="port-item" tabindex="0">
+                        <div class="port-overlay">
+                            <div class="port-meta">
+                                <h5>Launch Campaign: Local FMCG</h5>
+                                <p>We developed a 360-degree digital launch strategy for a regional food company focusing on high-impact Reels and short-form video ads across platforms.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="port-item" tabindex="0">
+                        <div class="port-overlay">
+                            <div class="port-meta">
+                                <h5>Mint Square Cafe: Video Content</h5>
+                                <p>Our team managed the full production cycle creating aesthetic food and ambience videos that directly boosted footfall and online engagement for the cafe.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="port-item" tabindex="0">
+                        <div class="port-overlay">
+                            <div class="port-meta">
+                                <h5>Nikjee Saloon: Service Promotion</h5>
+                                <p>Delivered a targeted influencer campaign and produced high-quality videos to highlight their premium services and attract new, high-value clientele in the city.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="port-item" tabindex="0">
+                        <div class="port-overlay">
+                            <div class="port-meta">
+                                <h5>Antique Fashion: E-commerce Lookbook</h5>
+                                <p>We handled the entire seasonal fashion shoot including model coordination logistics and professional post-production for their cohesive digital catalog.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="port-item" tabindex="0">
+                        <div class="port-overlay">
+                            <div class="port-meta">
+                                <h5>Tech Brand: Creator Integration</h5>
+                                <p>Managed a collaboration with a large technology firm and a top Kolkata tech creator for an authentic product review resulting in viral engagement and visibility.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="port-item" tabindex="0">
+                        <div class="port-overlay">
+                            <div class="port-meta">
+                                <h5>Indie Music: Cinematic Production</h5>
+                                <p>Provided specialized end-to-end production for a Kolkata based indie artist covering set design equipment and film-quality color grading for the final music video.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- WHY CHOOSE US -->
+        <section class="section">
+            <div class="container">
+                <div style="display:flex;justify-content:space-between;align-items:end">
+                    <div>
+                        <h3 style="margin:0 0 6px">Why Choose Us</h3>
+                        <div class="small">Premium, reliable & local-first</div>
+                    </div>
+                    <div class="small">Strategic focus</div>
+                </div>
+                <div style="height:18px"></div>
+                <div class="features">
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" style="float:right;opacity:0.9">
+                            <path d="M12 2v20" stroke="white" stroke-width="1.4" stroke-linecap="round" />
+                        </svg>
+                        <h5>Local Expertise</h5>
+                        <p class="small">Deep experience in Kolkata & regional markets — we speak the local language of customers.</p>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" style="float:right;opacity:0.9">
+                            <circle cx="12" cy="12" r="8" stroke="white" stroke-width="1.4" />
+                        </svg>
+                        <h5>Creator Network</h5>
+                        <p class="small">Access to a curated pool of creators & micro-influencers for authentic campaigns.</p>
+                    </div>
+                    <div class="feature">
+                        <svg viewBox="0 0 24 24" style="float:right;opacity:0.9">
+                            <rect x="3" y="3" width="18" height="18" rx="3" stroke="white" stroke-width="1.4" />
+                        </svg>
+                        <h5>End-to-end Production</h5>
+                        <p class="small">In-house production & editing — from ideation to final delivery with polished post-production.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- TESTIMONIALS (Fixed: No hyphens/commas, colloquial language, Added Star Ratings) -->
+        <section class="section">
+            <div class="container">
+                <div style="display:flex;justify-content:space-between;align-items:end">
+                    <div>
+                        <h3 style="margin:0 0 6px">Testimonials</h3>
+                        <div class="small">What our clients & creators say</div>
+                    </div>
+                    <div style="display:flex;gap:10px;align-items:center">
+                        <button class="btn alt" id="prevTest">‹</button>
+                        <button class="btn alt" id="nextTest">›</button>
+                    </div>
+                </div>
+                <div style="height:18px"></div>
+                <div class="testimonials-wrap">
+                    <div class="slider" id="testSlider" aria-live="polite">
+
+                        <!-- Testimonial 1 (Bengali Name - Business Owner) -->
+                        <div class="test-card">
+                            <div class="stars">★★★★★</div>
+                            <p style="margin-top:12px;color:var(--muted)">CCCKolkata proved worth. The video campaign for our Puja sweets was a super hit. Online sales jumped 40% immediately. They know Kolkata market very well.</p>
+                            <div class="who" style="margin-top: 15px;">
+                                <img src="" alt="Client 1">
+                                <div>
+                                    <div style="font-weight:900">Surojit Das</div>
+                                    <div class="small">Mishti Mahal Owner</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 (Bengali Name - Creator) -->
+                        <div class="test-card">
+                            <div class="stars">★★★★★</div>
+                            <p style="margin-top:12px;color:var(--muted)">Working with this team smooth they respect creator freedom. Got paired with local boutique brands for high quality collaboration no headache with payment delayed.</p>
+                            <div class="who" style="margin-top: 15px;">
+                                <img src="" alt="Client 2">
+                                <div>
+                                    <div style="font-weight:900">Priyanka Sen</div>
+                                    <div class="small">Fashion Influencer</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 3 (General Indian Name - Agency) -->
+                        <div class="test-card">
+                            <div class="stars">★★★★★</div>
+                            <p style="margin-top:12px;color:var(--muted)">Needed deep local reach in Bengal and CCCKolkata delivered the right micro influencers. Their ground level understanding unbeatable. Will use their services again sure.</p>
+                            <div class="who" style="margin-top: 15px;">
+                                <img src="" alt="Client 3">
+                                <div>
+                                    <div style="font-weight:900">Aisha Khan</div>
+                                    <div class="small">National Retailer Marketing Head</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 4 (Bengali Name - Indie Musician) -->
+                        <div class="test-card">
+                            <div class="stars">★★★★★</div>
+                            <p style="margin-top:12px;color:var(--muted)">Got my new music video shot and edited by them. Cinematic quality insane man really world class. They understood the vibe perfectly. Highly recommend for film production work.</p>
+                            <div class="who" style="margin-top: 15px;">
+                                <img src="" alt="Client 4">
+                                <div>
+                                    <div style="font-weight:900">Anik Chatterjee</div>
+                                    <div class="small">Indie Musician</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 5 (Bengali Name - Cafe Owner) -->
+                        <div class="test-card">
+                            <div class="stars">★★★★☆</div>
+                            <p style="margin-top:12px;color:var(--muted)">We were struggling with our Instagram. CCCKolkata took over social media handling and fixed everything. Our reach tripled in three months. Very professional reliable team.</p>
+                            <div class="who" style="margin-top: 15px;">
+                                <img src="" alt="Client 5">
+                                <div>
+                                    <div style="font-weight:900">Nandini Mitra</div>
+                                    <div class="small">The Corner Brew Cafe Owner</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 6 (General Indian Name - Small Business) -->
+                        <div class="test-card">
+                            <div class="stars">★★★★★</div>
+                            <p style="margin-top:12px;color:var(--muted)">Corporate explainer video done efficiently. They followed brief precisely delivered ahead of schedule. Good value for money technical expertise solid.</p>
+                            <div class="who" style="margin-top: 15px;">
+                                <img src="" alt="Client 6">
+                                <div>
+                                    <div style="font-weight:900">Vijay Singh</div>
+                                    <div class="small">Manufacturing Startup Director</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 7 (Bengali Name - Creator) -->
+                        <div class="test-card">
+                            <div class="stars">★★★★★</div>
+                            <p style="margin-top:12px;color:var(--muted)">CCCKolkata sends me the best restaurant deals in town. I love their coordination team they make whole collaboration simple transparent nothing hidden.</p>
+                            <div class="who" style="margin-top: 15px;">
+                                <img src="" alt="Client 7">
+                                <div>
+                                    <div style="font-weight:900">Rajat Ghosh</div>
+                                    <div class="small">Food Blogger</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 8 (Bengali Name - Fashion Boutique) -->
+                        <div class="test-card">
+                            <div class="stars">★★★★★</div>
+                            <p style="margin-top:12px;color:var(--muted)">Product photography and lookbook video amazing. Really lifted quality of our online store. Our brand feels much premium now thanks to CCCKolkata team.</p>
+                            <div class="who" style="margin-top: 15px;">
+                                <img src="" alt="Client 8">
+                                <div>
+                                    <div style="font-weight:900">Pooja Thakur</div>
+                                    <div class="small">Poshak Boutique Owner</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 9 (General Indian Name - Business Owner) -->
+                        <div class="test-card">
+                            <div class="stars">★★★★☆</div>
+                            <p style="margin-top:12px;color:var(--muted)">They managed our brand launch event and digital buzz. Team is young energetic full of creative ideas. They know how to create noise online.</p>
+                            <div class="who" style="margin-top: 15px;">
+                                <img src="" alt="Client 9">
+                                <div>
+                                    <div style="font-weight:900">Shakti Pillai</div>
+                                    <div class="small">Startup Founder</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 10 (Bengali Name - Local Artist) -->
+                        <div class="test-card">
+                            <div class="stars">★★★★★</div>
+                            <p style="margin-top:12px;color:var(--muted)">My documentary project needed final color correction and sound mixing. CCCKolkata production team polished the final cut brilliantly. Very satisfied with post production work.</p>
+                            <div class="who" style="margin-top: 15px;">
+                                <img src="" alt="Client 10">
+                                <div>
+                                    <div style="font-weight:900">Moushumi Roy</div>
+                                    <div class="small">Local Visual Artist</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- CONTACT (Fixed: WhatsApp CTA) -->
+        <section id="contact" class="section">
+            <div class="container">
+                <div style="display:flex;justify-content:space-between;align-items:end">
+                    <div>
+                        <h3 style="margin:0 0 6px">Contact</h3>
+                        <div class="small">Let's create something beautiful together</div>
+                    </div>
+                    <div class="small">We prioritize direct contact</div>
+                </div>
+                <div style="height:18px"></div>
+                <div class="contact-grid">
+                    <!-- Standard Form for detailed inquiries -->
+                    <form class="form" id="contactForm" onsubmit="submitContact(event)" data-animate="fadeUp">
+                        <p style="font-weight: 700; color: var(--violet-2);">Or, send us a detailed message:</p>
+                        <div class="input">
+                            <label for="name">Name</label>
+                            <input id="name" name="name" placeholder="Your name" required />
+                        </div>
+                        <div class="input">
+                            <label for="email">Email</label>
+                            <input id="email" name="email" type="email" placeholder="you@domain.com" required />
+                        </div>
+                        <div class="input">
+                            <label for="message">Project Details</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your project" required></textarea>
+                        </div>
+                        <button class="btn btn-lg" type="submit" id="submitBtn" style="display:block; width: 100%; min-height: 50px;">Send Message</button>
+                    </form>
+
+                    <aside style="padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01))">
+                        <div class="whatsapp-contact-box">
+                            <h4 style="margin: 0 0 10px; color: white;">Fastest Contact Method</h4>
+                            <p style="margin: 0 0 15px; font-size: 0.9em; opacity: 0.8;">Click below to chat instantly on WhatsApp and skip the email queue.</p>
+                            <a href="https://wa.me/917667984730?text=Hello%20CCCKolkata%20I%20am%20interested%20in%20a%20collaboration" target="_blank">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="white" style="margin-right: 5px;"><path d="M12 2C6.48 2 2 6.48 2 12c0 3.12 1.6 5.86 4.02 7.42l-.5 1.83a.47.47 0 0 0 .19.52.48.48 0 0 0 .52.09l2.08-1.24A10.02 10.02 0 0 0 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm3.62 12.12c-.22.3-.5.44-.81.44a1.27 1.27 0 0 1-.88-.41l-.42-.51c-.13-.16-.31-.24-.5-.24s-.37.08-.5.24l-.2.24c-.4.47-.79.94-1.2 1.41-.65.75-1.5 1.13-2.55 1.13-1.07 0-2-.41-2.73-1.23-.74-.82-1.1-1.89-1.1-3.2 0-.82.16-1.57.48-2.26s.76-1.25 1.34-1.76c.59-.5 1.28-.75 2.07-.75.7 0 1.3.17 1.8.52.5.35.88.8 1.14 1.34.02.04.03.08.03.13s-.01.1-.04.14l-.45.56c-.1.12-.23.18-.36.18s-.24-.06-.34-.18l-.2-.24c-.15-.17-.37-.25-.66-.25-.23 0-.44.05-.63.14-.19.09-.36.21-.5.35-.45.47-.67 1.05-.67 1.74s.22 1.27.67 1.74c.2.22.45.33.74.33s.56-.11.77-.33c.09-.1.2-.15.34-.15s.25.05.34.15l.66.77c.2.22.46.33.8.33.24 0 .47-.07.66-.2l.66-.35c.13-.07.27-.1.41-.1.14 0 .28.03.41.1l.66.35c.2.1.45.15.77.15.65 0 1.2-.23 1.65-.67.45-.44.67-.99.67-1.63 0-.41-.1-.78-.29-1.12s-.48-.61-.83-.88c-.35-.26-.74-.43-1.18-.5s-.89-.09-1.35-.09c-1.08 0-1.98.39-2.68 1.17-.7.78-1.05 1.77-1.05 2.97 0 .82.16 1.57.48 2.26s.76 1.25 1.34 1.76c.59.5 1.28.75 2.07.75.7 0 1.3-.17 1.8-.52.5-.35.88-.8 1.14-1.34.02-.04.03-.08.03-0.13s-.01-.1-.04-.14l-.45-.56c-.1-.12-.23-.18-.36-.18s-.24-.06-.34-.18l-.2-.24c-.15-.17-.37-.25-.66-.25-.23 0-.44.05-.63.14-.19.09-.36.21-.5.35-.45.47-.67 1.05-.67 1.74s.22 1.27.67 1.74c.2.22.45.33.74.33s.56-.11.77-.33c.09-.1.2-.15.34-.15s.25.05.34.15l.66.77c.2.22.46.33.8.33.24 0 .47-.07.66-.2l.66-.35c.13-.07.27-.1.41-.1.14 0 .28.03.41.1l.66.35c.2.1.45.15.77.15.65 0 1.2-.23 1.65-.67.45-.44.67-.99.67-1.63 0-.41-.1-.78-.29-1.12s-.48-.61-.83-.88c-.35-.26-.74-.43-1.18-.5s-.89-.09-1.35-.09c-1.08 0-1.98.39-2.68 1.17-.7.78-1.05 1.77-1.05 2.97 0 1.14.39 2.11 1.05 2.97.7.8 1.57 1.19 2.68 1.19 1.06 0 1.94-.39 2.62-1.12.69-.73 1.03-1.74 1.03-3.03 0-.85-.17-1.63-.5-2.34s-.79-1.25-1.39-1.75c-.6-.5-1.31-.75-2.13-.75s-1.57.25-2.13.75c-.6.5-1.09 1.16-1.47 1.99s-.57 1.75-.57 2.64c0 .5.09.95.28 1.34s.46.7.83.99c.37.29.8.44 1.3.44.25 0 .48-.06.69-.17l.7-.35c.13-.07.28-.1.42-.1.15 0 .28.03.42.1l.7.35c.2.1.45.15.77.15.65 0 1.2-.23 1.65-.67.45-.44.67-.99.67-1.63 0-.41-.1-.78-.29-1.12s-.48-.61-.83-.88c-.35-.26-.74-.43-1.18-.5s-.89-.09-1.35-.09c-1.08 0-1.98.39-2.68 1.17-.7.78-1.05 1.77-1.05 2.97 0 1.14.39 2.11 1.05 2.97.7.8 1.57 1.19 2.68 1.19 1.06 0 1.94-.39 2.62-1.12.69-.73 1.03-1.74 1.03-3.03 0-.85-.17-1.63-.5-2.34s-.79-1.25-1.39-1.75c-.6-.5-1.31-.75-2.13-.75s-1.57.25-2.13.75c-.6.5-1.09 1.16-1.47 1.99s-.57 1.75-.57 2.64z" fill="#FFF" /></svg>
+                                Chat on 7667984730
+                            </a>
+                        </div>
+                        <div style="height:12px"></div>
+                        <div style="font-weight:900">Studio & Office</div>
+                        <div class="small" style="margin-top:6px">Kolkata, West Bengal, India</div>
+                        <div style="height:12px"></div>
+                        <div class="small">Email</div>
+                        <div style="font-weight:700;margin-top:6px">hello@ccckolkata.com</div>
+                        <div style="height:10px"></div>
+                        <div class="small">Phone (Also on WhatsApp)</div>
+                        <div style="font-weight:700;margin-top:6px">+91 76679 84730</div>
+                        <div style="height:14px"></div>
+                        <div class="small">Key Services</div>
+                        <ul style="padding-left:18px;margin-top:8px;color:var(--muted-2)">
+                            <li>Campaign Strategy</li>
+                            <li>Commercial Production</li>
+                            <li>Creator Partnerships</li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container foot-inner">
+            <div style="display:flex;gap:12px;align-items:center">
+                <div class="logo-mark" style="width:46px;height:46px;font-size:18px">CC</div>
+                <div>
+                    <div style="font-weight:900">CCCKolkata</div>
+                    <div class="small">Creators & Community Connect</div>
+                </div>
+            </div>
+            <div class="small">© <span id="year"></span> CCCKolkata. All rights reserved.</div>
+            <div style="display:flex;gap:12px;align-items:center">
+                <a href="#" aria-label="Instagram" style="text-decoration:none;color:inherit">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5z" stroke="white" stroke-width="1.2" />
+                        <circle cx="12" cy="12" r="3" stroke="white" stroke-width="1.2" />
+                        <circle cx="18.5" cy="5.5" r="0.5" fill="white" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="YouTube" style="text-decoration:none;color:inherit">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <path d="M22 7.2a2.6 2.6 0 0 0-1.8-1.85C18.4 5 12 5 12 5s-6.4 0-8.2.35A2.6 2.6 0 0 0 2 7.2 27.6 27.6 0 0 0 2 12a27.6 27.6 0 0 0 .03 4.8 2.6 2.6 0 0 0 1.78 1.85C5.6 19 12 19 12 19s6.4 0 8.2-.35a2.6 2.6 0 0 0 1.8-1.85A27.6 27.6 0 0 0 22 12a27.6 27.6 0 0 0 0-4.8z" stroke="white" stroke-width="1" />
+                    </svg>
+                </a>
+                <a href="#" aria-label="LinkedIn" style="text-decoration:none;color:inherit">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="2" width="20" height="20" rx="3" stroke="white" stroke-width="1" />
+                        <path d="M7 11v6M7 8v.01M12 17v-4c0-1.5 2-1.6 2 0v4" stroke="white" stroke-width="1.2" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+    <!-- BACK TO TOP -->
+    <button class="back-top" id="backTop" title="Back to top" aria-label="Back to top">↑</button>
+    <script>
+        // --- Globals ---
+        const MESSAGE_DURATION = 3000;
+        const PHONE_NUMBER = "917667984730";
+
+        // --- Utility Functions ---
+        function showMessage(text) {
+            const modal = document.getElementById('messageModal');
+            modal.textContent = text;
+            modal.classList.add('show');
+            setTimeout(() => {
+                modal.classList.remove('show');
+            }, MESSAGE_DURATION);
+        }
+
+        // --- Core JS Logic ---
+        document.addEventListener('DOMContentLoaded', () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            document.getElementById('year').textContent = new Date().getFullYear();
+            
+            // 1. Lottie Background Animation (Placeholder for complex motion graphics)
+            lottie.loadAnimation({
+                container: document.getElementById('lottie-background'),
+                renderer: 'svg',
+                loop: true,
+                autoplay: true,
+                path: 'https://lottie.host/5a707174-8b6b-4e1b-9f33-1c390559f972/f0dJ72z69i.json' // Simple abstract particle/wave animation
+            });
+
+            // 2. Typing Animation in Hero Headline
+            const headline = document.getElementById('typed-text');
+            const targetText = "We Connect Creators With Local Brands.";
+            let cursor = document.createElement('span');
+            cursor.className = 'typed-cursor';
+            cursor.textContent = '|';
+            headline.appendChild(cursor);
+
+            let index = 0;
+            function type() {
+                if (index < targetText.length) {
+                    headline.textContent = targetText.slice(0, index + 1);
+                    headline.appendChild(cursor);
+                    index++;
+                    setTimeout(type, 60); 
+                } else {
+                    cursor.remove();
+                }
+            }
+            type();
+
+            // 3. GSAP Animations Setup (ScrollTrigger and smooth reveals)
+            
+            // Hero Parallax (Scroll-triggered animation)
+            gsap.to("#hero-bg", {
+                y: (i, target) => -(target.offsetHeight - window.innerHeight),
+                ease: "none",
+                scrollTrigger: {
+                    trigger: "#home",
+                    start: "top top",
+                    end: "bottom top",
+                    scrub: 1
+                }
+            });
+
+            // Portfolio Staggered Reveal
+            gsap.from(".port-item", {
+                scrollTrigger: {
+                    trigger: "#portfolioGrid",
+                    start: "top 85%", 
+                    toggleActions: "play none none reverse"
+                },
+                duration: 0.8,
+                opacity: 0,
+                y: 50,
+                stagger: 0.15,
+                ease: "power3.out"
+            });
+            
+            // Stats Counter Animation Setup (GSAP based for smoother count)
+            gsap.utils.toArray(".counter .count").forEach(el => {
+                let startNumber = { value: 0 };
+                let targetNumber = Number(el.dataset.count);
+
+                ScrollTrigger.create({
+                    trigger: el,
+                    start: "top bottom-=100",
+                    onEnter: () => {
+                        gsap.to(startNumber, {
+                            value: targetNumber,
+                            duration: 1.5,
+                            ease: "power2.out",
+                            onUpdate: () => {
+                                el.textContent = Math.ceil(startNumber.value);
+                            }
+                        });
+                    },
+                    once: true 
+                });
+            });
+
+            // 4. Scroll Indicator
+            window.addEventListener('scroll', () => {
+                const scrollIndicator = document.getElementById('scrollIndicator');
+                const scrollPercent = (document.documentElement.scrollTop / (document.documentElement.scrollHeight - document.documentElement.clientHeight)) * 100;
+                scrollIndicator.style.width = scrollPercent + '%';
+            }, { passive: true });
+
+
+            // 5. Floating CTA Visibility
+            ScrollTrigger.create({
+                trigger: "#home",
+                start: "bottom top", // Trigger when hero leaves viewport
+                end: "bottom top",
+                onEnter: () => gsap.to("#floatingCTA", { opacity: 1, y: 0, duration: 0.3, visibility: "visible" }),
+                onLeaveBack: () => gsap.to("#floatingCTA", { opacity: 0, y: 10, duration: 0.3, visibility: "hidden" }),
+            });
+        });
+
+
+        /* ========== SCROLL & UTILITY FUNCTIONS (Original Logic Updated) ========== */
+
+        /* ========== BACK TO TOP ========== */
+        (function() {
+            const btn = document.getElementById('backTop');
+            btn.addEventListener('click', () => window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            }));
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) {
+                    btn.style.opacity = 1;
+                    btn.style.visibility = 'visible';
+                } else {
+                    btn.style.opacity = 0;
+                    btn.style.visibility = 'hidden';
+                }
+            }, {
+                passive: true
+            });
+        })();
+
+        /* ========== TESTIMONIALS SLIDER (pure JS) - Simplified and fixed auto-cycle logic for stability ========== */
+        (function() {
+            const slider = document.getElementById('testSlider');
+            const prev = document.getElementById('prevTest');
+            const next = document.getElementById('nextTest');
+            let idx = 0;
+
+            function getCardWidth() {
+                 const firstCard = slider.querySelector('.test-card');
+                 return firstCard ? firstCard.offsetWidth + 16 : 0;
+            }
+
+            function update() {
+                const cardWidth = getCardWidth();
+                if (cardWidth === 0) return;
+                
+                const maxIndex = slider.children.length - Math.floor(slider.parentElement.offsetWidth / cardWidth);
+                idx = Math.max(0, Math.min(idx, maxIndex));
+                
+                gsap.to(slider, {
+                    x: -(cardWidth * idx),
+                    duration: 0.6,
+                    ease: "power2.out"
+                });
+
+                prev.disabled = idx === 0;
+                next.disabled = idx >= maxIndex;
+            }
+
+            next.addEventListener('click', () => {
+                idx++; 
+                update();
+            });
+            prev.addEventListener('click', () => {
+                idx--; 
+                update();
+            });
+
+            window.addEventListener('resize', update);
+            
+            let auto;
+            function startAutoCycle() {
+                 if (auto) clearInterval(auto);
+                 auto = setInterval(() => {
+                    const maxIndex = slider.children.length - Math.floor(slider.parentElement.offsetWidth / getCardWidth());
+                    if (idx >= maxIndex) {
+                        idx = 0; // Reset to start
+                    } else {
+                        idx++;
+                    }
+                    update();
+                }, 5000);
+            }
+            
+            slider.addEventListener('mouseenter', () => clearInterval(auto));
+            slider.addEventListener('mouseleave', startAutoCycle);
+
+            update(); 
+            startAutoCycle();
+        })();
+
+        /* ========== CONTACT FORM (Uses showMessage instead of alert) ========== */
+        function submitContact(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            
+            if (!name || !email || !message) {
+                showMessage('Please fill all fields for a detailed inquiry.');
+                btn.disabled = false;
+                return;
+            }
+
+            btn.textContent = 'Sending...';
+            // Mock backend call (as requested to be frontend only)
+            setTimeout(() => {
+                btn.textContent = 'Send Message';
+                btn.disabled = false;
+                showMessage(`Thank you ${name}! We received your detailed inquiry (demo). We will contact you shortly.`);
+                document.getElementById('contactForm').reset();
+            }, 1100);
+        }
+
+        /* ========== MOBILE MENU TOGGLE (Improved logic) ========== */
+        function toggleMobile() {
+            const nav = document.getElementById('navLinks');
+            const toggleBtn = document.querySelector('.mobile-toggle');
+            
+            // Check based on inline style for small screen visibility
+            const isHidden = nav.style.display === 'none' || nav.style.display === '';
+
+            if (isHidden) {
+                nav.style.display = 'flex';
+                toggleBtn.textContent = '✕';
+            } else {
+                nav.style.display = 'none';
+                toggleBtn.textContent = '☰';
+            }
+        }
+
+        /* ========== Close mobile menu on link click ========== */
+        document.querySelectorAll('#navLinks a').forEach(a => {
+            a.addEventListener('click', () => {
+                if (window.innerWidth < 1100) {
+                    const nav = document.getElementById('navLinks');
+                    const toggleBtn = document.querySelector('.mobile-toggle');
+                    nav.style.display = 'none';
+                    toggleBtn.textContent = '☰';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
